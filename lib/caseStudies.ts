@@ -84,7 +84,7 @@ export type CaseStudy = {
 export const caseStudiesCopy = {
   eyebrow: 'Case studies',
   heading: 'What we built, and how it works',
-  sub: 'Six systems we have built — an outbound voice agent, a WhatsApp commerce agent, a CRM integration, a content pipeline, a multi-agent regulatory compliance system, and an HR onboarding readiness agent. Each one opens in full: the problem, the build, and the stack behind it.',
+  sub: 'Six systems we have built — an outbound voice agent, a 24/7 WhatsApp chatbot, a CRM integration, a content pipeline, a multi-agent regulatory compliance system, and an HR onboarding readiness agent. Each one opens in full: the problem, the build, and the stack behind it.',
 } as const;
 
 export const caseStudies: readonly CaseStudy[] = [
@@ -103,13 +103,14 @@ export const caseStudies: readonly CaseStudy[] = [
       title: 'AI Lead Qualification & Cold Calling Platform',
       width: 1920,
       height: 1080,
-      poster: '/videos/AI-Lead-Qualification-Demo-poster.webp',
+      poster: '/videos/ai-lead-qualification-demo-v2-poster.webp',
       sources: {
-        mp4: '/videos/AI-Lead-Qualification-Demo.mp4',
+        mp4: '/videos/ai-lead-qualification-demo-v2.mp4',
+        webm: '/videos/ai-lead-qualification-demo-v2.webm',
       },
-      uploadDate: '2026-09-22',
+      uploadDate: '2026-12-01',
       caption:
-        'The build console configuring the assistant, then the operator side: the lead pipeline dashboard, call analysis and objections, booked appointments, hot leads, and the call transcript log, finishing with the qualified-lead notification email.',
+        'The build console with a live call in progress, then the AI Cold Caller dashboard: leads, calls, connect rate and lead scores, the lead pipeline, a qualified lead with its AI summary, recording and transcript, hot leads and call analysis, finishing with the hot-lead notification email.',
     },
     challenge: {
       body: 'A rep working a cold list spends most of the day on calls that will never qualify. The work is necessary and almost entirely mechanical until the moment someone says yes — and the moment after that, the part that decides whether the lead survives, depends on a tired person remembering to write it down.',
@@ -178,25 +179,25 @@ export const caseStudies: readonly CaseStudy[] = [
   {
     slug: 'whatsapp-commerce',
     category: 'Conversational AI · Commerce & support',
-    title: 'AI WhatsApp Commerce & Customer Support Agent',
-    cardTitle: 'AI WhatsApp Commerce & Support',
+    title: 'AI WhatsApp Chatbot Automation 24/7',
+    cardTitle: 'AI WhatsApp Chatbot Automation 24/7',
     cardSummary:
       'A support and commerce agent living inside WhatsApp: it answers product and policy questions, looks up live order status with courier and tracking, and hands off to a human the moment the conversation needs one.',
     overview:
       'Customers already message businesses on WhatsApp; most of what they ask is answerable from data the business already holds. We built an agent that lives in that thread — handling product discovery, order status, returns and refunds against live systems rather than canned replies — with an operations dashboard behind it for the queue, escalations and COD verification.',
     media: {
       kind: 'video',
-      title: 'AI WhatsApp Commerce Platform',
-      width: 1280,
-      height: 572,
-      poster: '/videos/whatsapp-commerce-poster.webp',
+      title: 'AI WhatsApp Chatbot Automation 24/7',
+      width: 1920,
+      height: 1080,
+      poster: '/videos/ai-whatsapp-chatbot-demo-poster.webp',
       sources: {
-        mp4: '/videos/whatsapp-commerce.mp4',
-        webm: '/videos/whatsapp-commerce.webm',
+        mp4: '/videos/ai-whatsapp-chatbot-demo.mp4',
+        webm: '/videos/ai-whatsapp-chatbot-demo.webm',
       },
-      uploadDate: '2026-08-16',
+      uploadDate: '2026-12-01',
       caption:
-        'A full session: order lookups returning status, courier and tracking, a returns-policy answer, a refund and cancellation flow, and the operations dashboard behind it.',
+        'A full session in WhatsApp: a returns-policy answer, order confirmation and cancellation, recent orders with status, courier and tracking, a prompt-injection attempt declined, and a complaint escalated to a person. Then the operations dashboard behind it: message volume and categories, the escalation tracker, COD verification, the order queue and the security log.',
     },
     challenge: {
       body: 'Support queues fill with questions that have a definite answer sitting in an order system — where is it, can I return it, what did I pay. Answering them by hand is slow for the customer and expensive for the business, but answering them badly with a scripted bot is worse than not answering at all.',
@@ -254,9 +255,9 @@ export const caseStudies: readonly CaseStudy[] = [
       { title: 'Workflow & Process Automation', body: 'Escalation, verification and ops tooling' },
     ],
     meta: {
-      title: 'AI WhatsApp Commerce & Customer Support Agent — Case Study | IntelSol AI',
+      title: 'AI WhatsApp Chatbot Automation 24/7 — Case Study | IntelSol AI',
       description:
-        'How we built a WhatsApp commerce and support agent with live order lookups, grounded policy answers, human escalation and prompt-injection resistance. Full demo.',
+        'How we built a 24/7 WhatsApp chatbot with live order lookups, grounded policy answers, human escalation, prompt-injection resistance and an operations dashboard. Full demo.',
     },
   },
 

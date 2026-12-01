@@ -19,8 +19,11 @@ export function Footer() {
             <ul className="flex flex-col gap-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
+                  {/* "/#faq", not "#faq": the footer also renders on the case
+                      study and privacy pages, where a bare hash points at a
+                      section that page doesn't have. */}
                   <a
-                    href={link.href}
+                    href={`/${link.href}`}
                     className="text-[0.95rem] text-body transition-colors duration-150 hover:text-text"
                   >
                     {link.label}
