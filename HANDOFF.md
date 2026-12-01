@@ -185,7 +185,7 @@ unlicensed capture software on your own vendor site is not a good look.
 The voice and WhatsApp recordings were replaced with new versions showing the
 new dashboards, and the Products section now lists the lead generation voice
 agent first and WhatsApp second. The WhatsApp product and case study are
-retitled **AI WhatsApp Chatbot Automation 24/7**; its URL stays
+retitled **24/7 AI WhatsApp Assistant for Online Stores**; its URL stays
 `/whatsapp-commerce` so existing links and ads keep working.
 
 | File | Dimensions | Length | Overlays removed (delogo, time-limited) |
@@ -309,7 +309,7 @@ listed in the sitemap:
 | URL | Subject | Visual |
 | --- | --- | --- |
 | `/lead-qualification` | AI Lead Qualification & Cold Calling Voice Agent | demo recording |
-| `/whatsapp-commerce` | AI WhatsApp Chatbot Automation 24/7 | demo recording |
+| `/whatsapp-commerce` | 24/7 AI WhatsApp Assistant for Online Stores | demo recording |
 | `/demand-iq-hubspot` | Demand IQ → HubSpot CRM Automation | hand-drawn workflow |
 | `/seo-automation` | AI-Powered SEO FAQ Automation | hand-drawn workflow |
 | `/regulatory-compliance` | Regulatory Change Impact Mapper | demo recording |

@@ -281,7 +281,7 @@ export const products = [
   },
   {
     id: 'whatsapp-commerce',
-    title: 'AI WhatsApp Chatbot Automation 24/7',
+    title: '24/7 AI WhatsApp Assistant for Online Stores',
     body: 'Answers customers on WhatsApp around the clock: product and returns questions, order confirmations, live order status with courier and tracking, and complaints escalated to a person with the whole conversation attached. Every chat, escalation and COD check lands in one operations dashboard.',
     tags: ['WhatsApp Business API', '24/7 Customer Support', 'Order Automation'],
     /* Native dimensions. The WhatsApp half of the recording is letterboxed
@@ -297,7 +297,7 @@ export const products = [
     },
     /* JSON-LD VideoObject fields. */
     description:
-      'Demo of the IntelSol AI WhatsApp Chatbot: 24/7 answers to product and returns questions, order confirmation, live order tracking, complaint escalation to a human, and the operations dashboard behind it.',
+      'Demo of the IntelSol AI 24/7 WhatsApp Assistant for Online Stores: answers to product and returns questions, order confirmation, live order tracking, complaint escalation to a human, and the operations dashboard behind it.',
     uploadDate: '2026-12-01',
   },
   {
