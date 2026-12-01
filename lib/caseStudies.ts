@@ -84,7 +84,7 @@ export type CaseStudy = {
 export const caseStudiesCopy = {
   eyebrow: 'Case studies',
   heading: 'What we built, and how it works',
-  sub: 'Six systems we have built — an outbound voice agent, a 24/7 WhatsApp chatbot, a CRM integration, a content pipeline, a multi-agent regulatory compliance system, and an HR onboarding readiness agent. Each one opens in full: the problem, the build, and the stack behind it.',
+  sub: 'Six systems we have built — an outbound voice agent, a 24/7 AI WhatsApp assistant for online stores, a CRM integration, a content pipeline, a multi-agent regulatory compliance system, and an HR onboarding readiness agent. Each one opens in full: the problem, the build, and the stack behind it.',
 } as const;
 
 export const caseStudies: readonly CaseStudy[] = [
@@ -179,15 +179,15 @@ export const caseStudies: readonly CaseStudy[] = [
   {
     slug: 'whatsapp-commerce',
     category: 'Conversational AI · Commerce & support',
-    title: 'AI WhatsApp Chatbot Automation 24/7',
-    cardTitle: 'AI WhatsApp Chatbot Automation 24/7',
+    title: '24/7 AI WhatsApp Assistant for Online Stores',
+    cardTitle: '24/7 AI WhatsApp Assistant for Online Stores',
     cardSummary:
       'A support and commerce agent living inside WhatsApp: it answers product and policy questions, looks up live order status with courier and tracking, and hands off to a human the moment the conversation needs one.',
     overview:
       'Customers already message businesses on WhatsApp; most of what they ask is answerable from data the business already holds. We built an agent that lives in that thread — handling product discovery, order status, returns and refunds against live systems rather than canned replies — with an operations dashboard behind it for the queue, escalations and COD verification.',
     media: {
       kind: 'video',
-      title: 'AI WhatsApp Chatbot Automation 24/7',
+      title: '24/7 AI WhatsApp Assistant for Online Stores',
       width: 1920,
       height: 1080,
       poster: '/videos/ai-whatsapp-chatbot-demo-poster.webp',
@@ -255,9 +255,9 @@ export const caseStudies: readonly CaseStudy[] = [
       { title: 'Workflow & Process Automation', body: 'Escalation, verification and ops tooling' },
     ],
     meta: {
-      title: 'AI WhatsApp Chatbot Automation 24/7 — Case Study | IntelSol AI',
+      title: '24/7 AI WhatsApp Assistant for Online Stores — Case Study | IntelSol AI',
       description:
-        'How we built a 24/7 WhatsApp chatbot with live order lookups, grounded policy answers, human escalation, prompt-injection resistance and an operations dashboard. Full demo.',
+        'How we built a 24/7 AI WhatsApp assistant for online stores with live order lookups, grounded policy answers, human escalation, prompt-injection resistance and an operations dashboard. Full demo.',
     },
   },
 
