@@ -196,12 +196,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           pixels short. Flipping data-layout-settled renders them all once
           (contain-intrinsic-size: auto then remembers the real sizes), and it
           happens in the click handler, before the browser computes where to
-          scroll. Capture phase and delegation so it covers every #link on the
-          page — nav, footer, CTAs — plus a URL that arrives with a hash.
+          scroll. Capture phase and delegation so it covers every same-page link
+          ("#faq" or "/#faq") — nav, footer, CTAs — plus a URL that arrives
+          with a hash.
         */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var d=document.documentElement;function s(){d.dataset.layoutSettled='true'}if(location.hash.length>1)s();document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1)s()},true)})()`,
+            __html: `(function(){var d=document.documentElement;function s(){d.dataset.layoutSettled='true'}if(location.hash.length>1)s();document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="#"]');if(a&&a.hash.length>1&&a.pathname===location.pathname)s()},true)})()`,
           }}
         />
       </head>

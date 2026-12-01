@@ -246,7 +246,15 @@ export function ContactForm() {
 
       <div className="mt-7">
         <SubmitButton pending={status === 'submitting'} />
-        <p className="mt-4 text-sm text-muted">{contact.privacyNote}</p>
+        <p className="mt-4 text-sm text-muted">
+          {contact.privacyNote}{' '}
+          <a
+            href={contact.privacyLink.href}
+            className="underline underline-offset-4 transition-colors duration-150 hover:text-text"
+          >
+            {contact.privacyLink.label}
+          </a>
+        </p>
       </div>
     </form>
   );

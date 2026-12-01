@@ -262,41 +262,43 @@ export const workflowStack = ['OpenAI', 'Anthropic Claude', 'Google Gemini'] as 
 
 export const products = [
   {
-    id: 'whatsapp-commerce',
-    title: 'AI WhatsApp Commerce Platform',
-    body: 'Customers browse, ask questions, and check out inside WhatsApp. The agent handles product discovery, order status, and support, and hands off to a human the moment it should.',
-    tags: ['WhatsApp Business API', 'Conversational Commerce', 'Order Automation'],
-    /* Native dimensions — a desktop screen recording, 4 rows shorter than the
-       source because the top strip carried a capture watermark. The player
-       reserves the box from these, so there is no layout shift and no
-       cropping. */
-    width: 1280,
-    height: 572,
-    poster: '/videos/whatsapp-commerce-poster.webp',
-    sources: {
-      mp4: '/videos/whatsapp-commerce.mp4',
-      webm: '/videos/whatsapp-commerce.webm',
-    },
-    /* JSON-LD VideoObject fields. */
-    description:
-      'Demo of the IntelSol AI WhatsApp Commerce Platform: conversational product discovery, cart, checkout and order support handled by an AI agent inside WhatsApp.',
-    uploadDate: '2026-08-16',
-  },
-  {
     id: 'lead-qualification',
     title: 'AI Lead Qualification & Cold Calling Platform',
     body: 'An outbound voice agent that dials your list, qualifies against your criteria, handles objections, books meetings straight into the calendar, and writes every call back to the CRM.',
     tags: ['Voice AI', 'Outbound Sales', 'CRM Sync'],
-    /* Native dimensions of AI-Lead-Qualification-Demo.mp4. */
+    /* Native dimensions. The Bandicam overlay was removed in place with
+       delogo over the build-console section only (0–23.3s). */
     width: 1920,
     height: 1080,
-    poster: '/videos/AI-Lead-Qualification-Demo-poster.webp',
+    poster: '/videos/ai-lead-qualification-demo-v2-poster.webp',
     sources: {
-      mp4: '/videos/AI-Lead-Qualification-Demo.mp4',
+      mp4: '/videos/ai-lead-qualification-demo-v2.mp4',
+      webm: '/videos/ai-lead-qualification-demo-v2.webm',
     },
     description:
       'Demo of the IntelSol AI Lead Qualification and Cold Calling Platform: an outbound voice agent that dials, qualifies, handles objections, books meetings and syncs to CRM.',
-    uploadDate: '2026-09-22',
+    uploadDate: '2026-12-01',
+  },
+  {
+    id: 'whatsapp-commerce',
+    title: 'AI WhatsApp Chatbot Automation 24/7',
+    body: 'Answers customers on WhatsApp around the clock: product and returns questions, order confirmations, live order status with courier and tracking, and complaints escalated to a person with the whole conversation attached. Every chat, escalation and COD check lands in one operations dashboard.',
+    tags: ['WhatsApp Business API', '24/7 Customer Support', 'Order Automation'],
+    /* Native dimensions. The WhatsApp half of the recording is letterboxed
+       inside this 16:9 frame; the dashboard half fills it. The Bandicam and
+       "Activate Windows" overlays were removed in place with delogo over the
+       screen-recorded section only (0–83.6s). */
+    width: 1920,
+    height: 1080,
+    poster: '/videos/ai-whatsapp-chatbot-demo-poster.webp',
+    sources: {
+      mp4: '/videos/ai-whatsapp-chatbot-demo.mp4',
+      webm: '/videos/ai-whatsapp-chatbot-demo.webm',
+    },
+    /* JSON-LD VideoObject fields. */
+    description:
+      'Demo of the IntelSol AI WhatsApp Chatbot: 24/7 answers to product and returns questions, order confirmation, live order tracking, complaint escalation to a human, and the operations dashboard behind it.',
+    uploadDate: '2026-12-01',
   },
   {
     id: 'regulatory-compliance',
@@ -670,6 +672,7 @@ export const contact = {
   sub: "Tell us what your team is doing manually. We'll map one workflow, estimate the impact, and tell you honestly whether it's worth building.",
   formTitle: 'Tell us what to look at',
   privacyNote: "We'll only use this to reply. No lists, no sharing.",
+  privacyLink: { label: 'Privacy Policy', href: '/privacy-policy' },
   successTitle: 'Thanks — we’ve got it.',
   successBody: "You'll hear back within one business day.",
 } as const;
@@ -718,9 +721,11 @@ export const footer = {
   ],
   copyright: `© ${new Date().getFullYear()} IntelSol AI`,
   /*
-    Privacy and Terms are hidden until the real pages exist — a footer link
-    that goes nowhere is worse than no link. Add the entries back here once
-    the pages are written and the footer renders them automatically.
+    Rendered in the footer's bottom row, and hidden while empty. Add Terms
+    here once that page exists — a link that goes nowhere is worse than none.
   */
-  legal: [] as { label: string; href: string }[],
+  legal: [{ label: 'Privacy Policy', href: '/privacy-policy' }] as {
+    label: string;
+    href: string;
+  }[],
 } as const;

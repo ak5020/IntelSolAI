@@ -180,6 +180,24 @@ unlicensed capture software on your own vendor site is not a good look.
   255 on the light scenes and sits at pure black on the dark ones. Everything
   else — the whole conversation, the ops dashboard, the UI — is untouched.
 
+#### December 2026 — both demos replaced
+
+The voice and WhatsApp recordings were replaced with new versions showing the
+new dashboards, and the Products section now lists the lead generation voice
+agent first and WhatsApp second. The WhatsApp product and case study are
+retitled **AI WhatsApp Chatbot Automation 24/7**; its URL stays
+`/whatsapp-commerce` so existing links and ads keep working.
+
+| File | Dimensions | Length | Overlays removed (delogo, time-limited) |
+| --- | --- | --- | --- |
+| `ai-lead-qualification-demo-v2.mp4` / `.webm` | 1920×1080 | 1:40 | Bandicam, 0–23.3s (build console) |
+| `ai-whatsapp-chatbot-demo.mp4` / `.webm` | 1920×1080 | 2:10 | Bandicam and "Activate Windows", 0–83.6s (WhatsApp) |
+
+The dashboard sections of both recordings were left untouched. Where the
+Bandicam mark sat over the WhatsApp chat header, the contact name under it is
+now a blur. The WhatsApp half is letterboxed inside the 16:9 frame, as
+recorded. The table below describes the earlier files, which were deleted.
+
 #### What shipped
 
 | File | Size | Dimensions | Length |
@@ -291,7 +309,7 @@ listed in the sitemap:
 | URL | Subject | Visual |
 | --- | --- | --- |
 | `/lead-qualification` | AI Lead Qualification & Cold Calling Voice Agent | demo recording |
-| `/whatsapp-commerce` | AI WhatsApp Commerce & Customer Support Agent | demo recording |
+| `/whatsapp-commerce` | AI WhatsApp Chatbot Automation 24/7 | demo recording |
 | `/demand-iq-hubspot` | Demand IQ → HubSpot CRM Automation | hand-drawn workflow |
 | `/seo-automation` | AI-Powered SEO FAQ Automation | hand-drawn workflow |
 | `/regulatory-compliance` | Regulatory Change Impact Mapper | demo recording |
@@ -569,11 +587,12 @@ around by disabling tracking myself.
 
 ## 3. Placeholders still in the page
 
-- **Privacy and Terms are hidden**, at your request. A link that goes nowhere is
-  worse than no link. You still need both pages before collecting form
-  submissions in the EU or UK. To bring them back, add the entries to
-  `footer.legal` in `lib/content.ts` — the footer renders them automatically and
-  hides the row while the list is empty.
+- **Privacy Policy is live** at `/privacy-policy` (footer and under the contact
+  form). It describes what the site actually does: the contact form, GA4,
+  Calendly on click, email delivery and Netlify hosting. Have it reviewed by
+  someone qualified for the markets you sell into, and update it whenever the
+  site starts collecting something new. **Terms** is still hidden; add it to
+  `footer.legal` in `lib/content.ts` once the page exists.
 - **`site.linkedin`** — unverified, see above.
 
 ---
