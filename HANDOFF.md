@@ -50,6 +50,13 @@ STARTTLS also works. `SMTP_USER`, `SMTP_PASS` and `CONTACT_FROM_EMAIL` must be
 the same mailbox. If the mailbox password changes, update `SMTP_PASS` in Netlify
 for every deploy context and redeploy, or the form will start failing.
 
+Saving a variable does not change a deploy that is already built: functions read
+the values captured at deploy time. After changing any of these, use **Deploys →
+Trigger deploy** (production) or **Retry deploy** on the preview. A login
+failure shows up as the form's "We could not send that just now" message and a
+`[contact] Notification failed via SMTP` line in the function logs; check the
+password first by signing in to privateemail.com with it.
+
 The Gmail option below is kept for reference.
 
 #### Option A — Gmail SMTP (fastest way to go live)
