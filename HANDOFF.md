@@ -29,6 +29,29 @@ switching later is an env change, not a code change.
 is used. Otherwise `RESEND_API_KEY` is used. If neither is present the form
 returns a generic error and logs the reason server-side.
 
+#### Current setup — Namecheap Private Email SMTP (live)
+
+Since December 2026 the form sends through the `support@intelsolai.com` mailbox
+on Namecheap Private Email, so enquiries arrive there and the auto-reply comes
+from the same address shown on the site:
+
+```
+CONTACT_TO_EMAIL=support@intelsolai.com
+CONTACT_FROM_EMAIL=support@intelsolai.com
+SMTP_HOST=mail.privateemail.com
+SMTP_PORT=465
+SMTP_USER=support@intelsolai.com
+SMTP_PASS=<the support@intelsolai.com mailbox password>
+NEXT_PUBLIC_CONTACT_EMAIL=support@intelsolai.com
+```
+
+Port 465 uses implicit TLS (`secure: true` in `lib/mailer.ts`); 587 with
+STARTTLS also works. `SMTP_USER`, `SMTP_PASS` and `CONTACT_FROM_EMAIL` must be
+the same mailbox. If the mailbox password changes, update `SMTP_PASS` in Netlify
+for every deploy context and redeploy, or the form will start failing.
+
+The Gmail option below is kept for reference.
+
 #### Option A — Gmail SMTP (fastest way to go live)
 
 1. Enable **2-Step Verification** on the Google account.
