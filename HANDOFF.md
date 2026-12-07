@@ -502,8 +502,10 @@ emits no `VideoObject` (Google requires a thumbnail). Upload the video and a
 proper poster can be cut from it. The box assumes 16:9; if the recording is a
 different shape it letterboxes rather than crops.
 
-**Wording changed to stay accurate.** Products now reads "Four products, built
-end to end" instead of "…already doing the work", and the case-study intro reads
+**Wording changed to stay accurate.** Products now reads "Our best-selling AI
+automations" (it previously read "Four products, built end to end"; since
+December 2026 it shows only the lead-qualification and WhatsApp products, while
+the regulatory and HR builds remain as case studies) instead of "…already doing the work", and the case-study intro reads
 "Six systems we have built" instead of "running in production", because this one
 is a built demo rather than a client deployment.
 
