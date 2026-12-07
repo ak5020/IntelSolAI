@@ -29,23 +29,53 @@ switching later is an env change, not a code change.
 is used. Otherwise `RESEND_API_KEY` is used. If neither is present the form
 returns a generic error and logs the reason server-side.
 
+#### Current setup — Namecheap Private Email SMTP (live)
+
+Since December 2026 the form sends through the `support@intelsolai.com` mailbox
+on Namecheap Private Email, so enquiries arrive there and the auto-reply comes
+from the same address shown on the site:
+
+```
+CONTACT_TO_EMAIL=support@intelsolai.com
+CONTACT_FROM_EMAIL=support@intelsolai.com
+SMTP_HOST=mail.privateemail.com
+SMTP_PORT=465
+SMTP_USER=support@intelsolai.com
+SMTP_PASS=<the support@intelsolai.com mailbox password>
+NEXT_PUBLIC_CONTACT_EMAIL=support@intelsolai.com
+```
+
+Port 465 uses implicit TLS (`secure: true` in `lib/mailer.ts`); 587 with
+STARTTLS also works. `SMTP_USER`, `SMTP_PASS` and `CONTACT_FROM_EMAIL` must be
+the same mailbox. If the mailbox password changes, update `SMTP_PASS` in Netlify
+for every deploy context and redeploy, or the form will start failing.
+
+Saving a variable does not change a deploy that is already built: functions read
+the values captured at deploy time. After changing any of these, use **Deploys →
+Trigger deploy** (production) or **Retry deploy** on the preview. A login
+failure shows up as the form's "We could not send that just now" message and a
+`[contact] Notification failed via SMTP` line in the function logs; check the
+password first by signing in to privateemail.com with it.
+
+The Gmail option below is kept for reference.
+
 #### Option A — Gmail SMTP (fastest way to go live)
 
 1. Enable **2-Step Verification** on the Google account.
 2. Create an App Password at https://myaccount.google.com/apppasswords
 3. Set:
 
-Generate the App Password on the **`intelagen01@gmail.com`** account, so that one
-address is the public address, the sender and the destination:
+Generate the App Password on the **`intelagen01@gmail.com`** account (the sending
+mailbox). Enquiries are delivered to, and the site displays, `support@intelsolai.com`:
 
 ```
-CONTACT_TO_EMAIL=intelagen01@gmail.com
+CONTACT_TO_EMAIL=support@intelsolai.com
 CONTACT_FROM_EMAIL=intelagen01@gmail.com
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=intelagen01@gmail.com
 SMTP_PASS=<the 16-character App Password from intelagen01@gmail.com>
-NEXT_PUBLIC_CONTACT_EMAIL=intelagen01@gmail.com
+NEXT_PUBLIC_CONTACT_EMAIL=support@intelsolai.com
 NEXT_PUBLIC_SITE_URL=https://intelsolai.com
 ```
 
@@ -61,9 +91,9 @@ address that is not on the site.
 
 `CONTACT_TO_EMAIL` is the exception — it is only a destination, so it can be any
 address regardless of who authenticates. Keeping the old App Password and
-setting just `CONTACT_TO_EMAIL=intelagen01@gmail.com` does work; it simply means
-enquiries arrive at intelagen01 while auto-replies still go out from
-ak1107842, which is why the block above moves everything to one account.
+setting just `CONTACT_TO_EMAIL=support@intelsolai.com` is exactly what the block
+above does: enquiries arrive at support@ while auto-replies still go out from
+the Gmail account that authenticates.
 
 The remaining wrinkle is that the auto-reply still comes from a personal Gmail
 address rather than `@intelsolai.com`, which reads as less credible on a vendor
@@ -472,8 +502,10 @@ emits no `VideoObject` (Google requires a thumbnail). Upload the video and a
 proper poster can be cut from it. The box assumes 16:9; if the recording is a
 different shape it letterboxes rather than crops.
 
-**Wording changed to stay accurate.** Products now reads "Four products, built
-end to end" instead of "…already doing the work", and the case-study intro reads
+**Wording changed to stay accurate.** Products now reads "Our best-selling AI
+automations" (it previously read "Four products, built end to end"; since
+December 2026 it shows only the lead-qualification and WhatsApp products, while
+the regulatory and HR builds remain as case studies) instead of "…already doing the work", and the case-study intro reads
 "Six systems we have built" instead of "running in production", because this one
 is a built demo rather than a client deployment.
 
@@ -495,7 +527,7 @@ actually a video.
 | **Accent colour** | Used the logo mint `#3FDCC0` instead of the brief's `#5B7CFA`. The blue clashed with your mint logo, and white text on it fails WCAG AA at 3.7:1. | `--color-accent` in `app/globals.css` |
 | **Two CTAs, not one** | "Book a free AI audit" opens Calendly; "Send an enquiry" opens the contact form. Pointing both at one place would mean either asking a stranger for 30 minutes with no context, or burying the scheduler behind a form. | `primaryCta` / `contactCta` in `lib/content.ts` |
 | **Logo** | Hand-authored as SVG from the PNG you posted (`components/svg/Logo.tsx` + `public/images/logo.svg`). Close, but traced by eye. | Send the original vector and I'll swap it in |
-| **Public email** | The page shows `intelagen01@gmail.com`. Enquiries still route to your Gmail. | `NEXT_PUBLIC_CONTACT_EMAIL` |
+| **Public email** | The page shows `support@intelsolai.com`, and enquiries are delivered there (`CONTACT_TO_EMAIL`). | `NEXT_PUBLIC_CONTACT_EMAIL` |
 | **LinkedIn URL** | Guessed `linkedin.com/company/intelsolai`. **Verify this resolves.** | `site.linkedin` in `lib/content.ts` |
 | **Pulse animation** | Used CSS `offset-path` instead of SVG `<animateMotion>`. SMIL runs on the main thread; ten animated paths above the fold would have cost the mobile performance target. | `components/svg/OrbitGraphic.tsx` |
 | **Mail provider** | Made it switchable rather than Resend-only, so Gmail SMTP works today without DNS. | `lib/mailer.ts`, env vars |
@@ -712,7 +744,7 @@ moving the contact endpoint to a standalone serverless function.
   bundle. This was originally verifiable by grepping the build for the recipient
   address; that check no longer proves anything now that the destination and the
   publicly displayed address are the same mailbox, since
-  `NEXT_PUBLIC_CONTACT_EMAIL` puts `intelagen01@gmail.com` in the bundle on
+  `NEXT_PUBLIC_CONTACT_EMAIL` puts `support@intelsolai.com` in the bundle on
   purpose. What still holds, and is what actually matters, is that no `SMTP_*`
   value, no `RESEND_API_KEY` and no server-only variable appears in
   `.next/static` — only the `NEXT_PUBLIC_*` pair, which is public by design.
