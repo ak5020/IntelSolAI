@@ -307,7 +307,9 @@ export const products = [
     tags: ['Voice AI Receptionist', 'Appointment Booking', 'Clinic CRM'],
     /* Native dimensions. The first half of the recording is the live call
        (the clinic number is blurred in the source); the second half is the
-       CRM that call wrote to. */
+       CRM that call wrote to. The caller's phone number and the Gmail
+       addresses visible in the CRM were blurred frame by frame (template
+       matching, so scrolled and zoomed views are covered too). */
     width: 1920,
     height: 1080,
     poster: '/videos/ai-dental-patient-acquisition-demo-poster.webp',
