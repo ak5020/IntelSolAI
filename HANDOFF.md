@@ -504,10 +504,17 @@ different shape it letterboxes rather than crops.
 
 **Wording changed to stay accurate.** Products now reads "Our best-selling AI
 automations" (it previously read "Four products, built end to end"; since
-December 2026 it shows only the lead-qualification and WhatsApp products, while
-the regulatory and HR builds remain as case studies) instead of "…already doing the work", and the case-study intro reads
-"Six systems we have built" instead of "running in production", because this one
-is a built demo rather than a client deployment.
+December 2026 it shows the lead-qualification, WhatsApp and dental-clinic
+products, while the regulatory and HR builds remain as case studies) instead of
+"…already doing the work", and the case-study intro reads "Seven systems we have
+built" instead of "running in production", because these are built demos rather
+than client deployments.
+
+**Dental clinic demo video.** `public/videos/ai-dental-patient-acquisition-demo.*`
+had the caller's phone number and the Gmail addresses shown in the CRM blurred
+frame by frame before publishing. If the recording is ever replaced, check the
+new one for personal details the same way: the CRM shows the caller's number on
+the lead and call cards, and the signed-in account's email in the sidebar.
 
 ---
 
