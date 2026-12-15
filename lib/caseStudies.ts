@@ -19,7 +19,7 @@
         client signs off on some, and the page gets considerably stronger.
 
    The order of this array is the order they render, on the landing page and in
-   the "related" rail. It matches the order requested — voice, WhatsApp, CRM,
+   the "related" rail. It matches the order requested — voice, WhatsApp, dental clinic, CRM,
    SEO — with the regulatory-compliance and HR readiness builds appended in
    the order they were delivered.
 
@@ -84,7 +84,7 @@ export type CaseStudy = {
 export const caseStudiesCopy = {
   eyebrow: 'Case studies',
   heading: 'What we built, and how it works',
-  sub: 'Six systems we have built — an outbound voice agent, a 24/7 AI WhatsApp assistant for online stores, a CRM integration, a content pipeline, a multi-agent regulatory compliance system, and an HR onboarding readiness agent. Each one opens in full: the problem, the build, and the stack behind it.',
+  sub: 'Seven systems we have built — an outbound voice agent, a 24/7 AI WhatsApp assistant for online stores, an AI receptionist and patient CRM for dental and aesthetic clinics, a CRM integration, a content pipeline, a multi-agent regulatory compliance system, and an HR onboarding readiness agent. Each one opens in full: the problem, the build, and the stack behind it.',
 } as const;
 
 export const caseStudies: readonly CaseStudy[] = [
@@ -258,6 +258,105 @@ export const caseStudies: readonly CaseStudy[] = [
       title: '24/7 AI WhatsApp Assistant for Online Stores — Case Study | IntelSol AI',
       description:
         'How we built a 24/7 AI WhatsApp assistant for online stores with live order lookups, grounded policy answers, human escalation, prompt-injection resistance and an operations dashboard. Full demo.',
+    },
+  },
+
+  /* ----------------------------------------------------------------------- */
+  {
+    slug: 'dental-patient-acquisition',
+    category: 'Voice AI · Dental & aesthetic clinics',
+    title: 'AI Patient Acquisition & CRM System for Dental & Aesthetic Clinics',
+    cardTitle: 'AI Patient Acquisition & CRM for Dental & Aesthetic Clinics',
+    cardSummary:
+      'From first ring to confirmed booking — fully automated. An AI receptionist answers the clinic phone around the clock, books the patient into live availability during the call, confirms on WhatsApp, and logs every lead in one clinic CRM.',
+    overview:
+      'Your 24/7 AI receptionist for dental & aesthetics. Clinics lose patients at the front desk: calls that ring out during treatment, after hours and at lunch, and enquiries that are taken but never written down. We built a system that answers every call, books every patient and logs every lead. An AI receptionist picks up, understands what the caller wants, checks live availability and books the appointment before the call ends. A WhatsApp confirmation follows within moments, and the call, its recording and transcript, the lead and the booking all land in a CRM built around how a clinic actually runs. The demo shows it working end to end for Aurelia Dental Studio, a demo clinic workspace.',
+    media: {
+      kind: 'video',
+      title: 'AI Patient Acquisition & CRM System for Dental & Aesthetic Clinics',
+      width: 1920,
+      height: 1080,
+      poster: '/videos/ai-dental-patient-acquisition-demo-poster.webp',
+      sources: {
+        mp4: '/videos/ai-dental-patient-acquisition-demo.mp4',
+        webm: '/videos/ai-dental-patient-acquisition-demo.webm',
+      },
+      uploadDate: '2026-12-15',
+      caption:
+        'A real call to the clinic: Aria, the AI receptionist, greets the patient, takes the request for a dental check-up and books Thursday at 1 PM. Then the clinic CRM behind it: the overview with enquiries, lead classification, conversion funnel and the needs-attention queue; the lead with its qualification score; the WhatsApp booking confirmation; the call summary, recording and 16-turn transcript; and the appointment on the weekly calendar.',
+    },
+    challenge: {
+      body: 'A dental or aesthetic clinic runs on its phone line, and the phone line runs on whoever is free. The receptionist is also checking patients in, taking payments and answering the people standing at the desk, so calls ring out at exactly the times patients call most: lunchtime, early evening and the weekend. Every missed call is someone with a toothache or a booked-in consultation budget who rings the next clinic on the list. The calls that are answered create a second problem. Details end up on a sticky note or in someone’s head, follow-up depends on memory, and the clinic has no reliable view of how many enquiries came in, where they came from, or how many became paying patients. Scheduling adds a third: double-bookings, patients who forget, and no-shows that leave a chair empty.',
+      points: [
+        'Missed calls during treatment, lunch, evenings and weekends turn straight into lost patients',
+        'Front-desk staff juggle walk-ins, payments and the phone at the same time, so callers wait or hang up',
+        'Enquiries taken by phone are written down inconsistently, or not at all, so leads are lost after the call',
+        'No single record of each patient’s calls, WhatsApp messages and emails; staff ask the same questions twice',
+        'Booking by hand risks double-booked chairs and appointments outside clinic hours',
+        'Patients forget appointments, and no-shows leave expensive chair time empty',
+        'Questions the front desk cannot answer straight away go unanswered instead of reaching someone who can',
+        'Owners cannot see how many enquiries arrive, which services are in demand, or how many enquiries become bookings',
+      ],
+    },
+    solution: {
+      body: 'One system that covers the whole path from the first ring to the patient arriving. An AI receptionist answers every call in a natural voice, at any hour, and handles what callers actually ask for: booking, changing or cancelling an appointment. It reads the clinic’s real services, hours and availability, so it only offers slots that exist, and it books the appointment while the patient is still on the line. The moment the call ends, the patient gets a WhatsApp confirmation with the service, date and time, and the clinic gets a complete record: who called, what they wanted, how warm the lead is, the recording, the transcript and the booking. Anything the AI should not answer on its own goes to a human review queue rather than being guessed at.',
+      points: [
+        'AI receptionist answers every call 24/7, introduces itself as the clinic’s assistant, and books, reschedules or cancels in natural conversation',
+        'Live availability: only offers slots inside clinic hours, matched to each service’s duration, and never double-books a chair',
+        'Appointment booked during the call, then confirmed instantly on WhatsApp with service, date and time, plus an offer to send the details by email',
+        'Patients can reschedule (up to twice) or cancel themselves from the buttons in their confirmation emails, with no phone call needed',
+        'Every call logged automatically with an AI summary, outcome, recording and full turn-by-turn transcript',
+        'Each enquiry becomes a lead with a qualification score out of 100, a warm, cold or spam classification, and the reason behind it',
+        'One patient timeline across calls, WhatsApp and email, with consent and opt-out status recorded alongside',
+        'Needs-attention queue: questions outside the clinic’s approved answers, such as directions or parking, are routed to staff for review',
+        'Clinic dashboard with enquiry volume, lead conversion funnel (new, contacted, qualified, booked, attended), no-shows, top requested services and automation health',
+        'Weekly, daily and monthly appointment calendar, with services and opening hours managed by the clinic team',
+      ],
+    },
+    technical: {
+      body: 'The voice agent, the booking logic and the CRM share one source of truth, so what the AI tells a caller and what the front desk sees are always the same record. Availability is enforced in the database, not just in the prompt: overlapping appointments are rejected by database constraints, so a double-booking cannot happen even if two bookings arrive at once. The AI only answers from approved clinic information, and anything outside it is escalated instead of improvised. All times are handled in the clinic’s own timezone.',
+      points: [
+        'Real-time voice agent: speech-to-text, LLM reasoning and natural text-to-speech on the clinic’s phone number',
+        'Booking tools the agent calls during the conversation to check availability and create, move or cancel appointments',
+        'Database-backed scheduling with overlap protection and per-service durations, in the clinic’s timezone',
+        'WhatsApp Business API for instant booking confirmations and two-way patient messages',
+        'Email confirmations with secure self-service reschedule and cancel links, with a limit on online reschedules',
+        'Post-call processing: summary, outcome tagging, lead scoring and classification, recording and transcript storage',
+        'Escalation rules that send questions outside approved FAQs to a human review queue',
+        'Clinic CRM web app: overview, leads, appointments, needs attention, messages, system activity, services and hours',
+        'Consent and opt-out tracking per patient, with an activity log of every automated action',
+      ],
+    },
+    technologies: [
+      'Voice AI',
+      'Speech-to-Text',
+      'LLM Orchestration',
+      'Text-to-Speech',
+      'WhatsApp Business API',
+      'Supabase',
+      'Calendar & Scheduling',
+      'Webhooks',
+      'CRM Dashboard',
+    ],
+    results: [
+      'Every call is answered, including during treatment, after hours and at weekends, so no enquiry depends on someone being free',
+      'Appointments are booked during the call while the patient is ready to commit, not in a callback hours later',
+      'The patient has a WhatsApp confirmation in hand before they have put the phone down',
+      'Every enquiry reaches the CRM with its summary, score, recording and transcript, so no lead is lost between the phone and the diary',
+      'Double-bookings are prevented at the database level, not by staff double-checking the diary',
+      'The clinic sees its whole funnel, from enquiry to attended appointment, in one dashboard instead of piecing it together',
+    ],
+    whyItMatters:
+      'For most clinics, more patients are not won by more marketing. They are won by answering the phone. The calls are already coming in; the leak is in the minutes when nobody can pick up, and in the enquiries that are taken but never followed up. An AI receptionist that answers every call, books on the spot and logs everything closes that leak without adding front-desk headcount. It also gives the clinic team back the time to look after the patients in the chair.',
+    servicesBehind: [
+      { title: 'Voice AI Agents', body: 'Real-time speech agents for inbound and outbound calling' },
+      { title: 'CRM, Sales & Marketing Automation', body: 'Lead scoring, patient records and booking pipelines' },
+      { title: 'Workflow & Process Automation', body: 'Confirmations, reminders, escalations and scheduling rules' },
+    ],
+    meta: {
+      title: 'AI Patient Acquisition & CRM for Dental & Aesthetic Clinics — Case Study | IntelSol AI',
+      description:
+        'How we built a 24/7 AI receptionist for dental and aesthetic clinics that answers every call, books appointments into live availability, confirms on WhatsApp and logs every lead in a clinic CRM. Full demo.',
     },
   },
 

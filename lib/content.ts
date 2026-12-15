@@ -300,6 +300,25 @@ export const products = [
       'Demo of the IntelSol AI 24/7 WhatsApp Assistant for Online Stores: answers to product and returns questions, order confirmation, live order tracking, complaint escalation to a human, and the operations dashboard behind it.',
     uploadDate: '2026-12-01',
   },
+  {
+    id: 'dental-patient-acquisition',
+    title: 'AI Patient Acquisition & CRM System for Dental & Aesthetic Clinics',
+    body: 'Answers every call. Books every patient. Logs every lead. A 24/7 AI receptionist answers the clinic phone, books into live availability during the call, confirms on WhatsApp straight after, and puts the patient, the call recording, the transcript and the booking into one clinic CRM.',
+    tags: ['Voice AI Receptionist', 'Appointment Booking', 'Clinic CRM'],
+    /* Native dimensions. The first half of the recording is the live call
+       (the clinic number is blurred in the source); the second half is the
+       CRM that call wrote to. */
+    width: 1920,
+    height: 1080,
+    poster: '/videos/ai-dental-patient-acquisition-demo-poster.webp',
+    sources: {
+      mp4: '/videos/ai-dental-patient-acquisition-demo.mp4',
+      webm: '/videos/ai-dental-patient-acquisition-demo.webm',
+    },
+    description:
+      'Demo of the IntelSol AI Patient Acquisition & CRM System for Dental & Aesthetic Clinics: an AI receptionist answers a patient call and books a dental check-up, a WhatsApp confirmation is sent, and the clinic CRM shows the lead, call recording, transcript, appointment calendar and needs-attention queue.',
+    uploadDate: '2026-12-15',
+  },
 ] as const;
 
 export const productsCopy = {
